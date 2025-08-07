@@ -1,13 +1,19 @@
 import type { Metadata } from 'next';
-import { Alegreya } from 'next/font/google';
+import { Poppins, Playfair_Display } from 'next/font/google';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
 
-const alegreya = Alegreya({
+const fontBody = Poppins({
   subsets: ['latin'],
-  variable: '--font-sans',
-  weight: ['400', '700'],
+  variable: '--font-body',
+  weight: ['400', '600'],
+});
+
+const fontHeadline = Playfair_Display({
+  subsets: ['latin'],
+  variable: '--font-headline',
+  weight: ['700'],
 });
 
 export const metadata: Metadata = {
@@ -26,12 +32,13 @@ export default function RootLayout({
        <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
       </head>
       <body
         className={cn(
           'min-h-screen bg-background font-body antialiased',
-          alegreya.variable
+          fontBody.variable,
+          fontHeadline.variable
         )}
       >
         {children}

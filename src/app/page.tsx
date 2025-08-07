@@ -79,17 +79,17 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="max-w-2xl mx-auto text-center mb-12">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl font-headline">
+      <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="max-w-4xl mx-auto text-center mb-16">
+            <h2 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl font-headline">
                 Turn Your Meals into Masterpieces
             </h2>
-            <p className="mt-4 text-lg leading-8 text-muted-foreground">
+            <p className="mt-6 text-lg leading-8 text-muted-foreground">
                 Snap a photo of your dish, and let our AI chef whip up a recipe for you in seconds.
             </p>
         </div>
 
-        <div className="max-w-3xl mx-auto mb-12">
+        <div className="max-w-4xl mx-auto mb-16">
           <ImageUploader onUpload={handleImageUpload} isLoading={isLoading} loadingState={state} />
         </div>
         

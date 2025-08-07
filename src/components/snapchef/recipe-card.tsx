@@ -28,8 +28,11 @@ export default function RecipeCard({ recipe, onUpdateRating }: RecipeCardProps) 
   const ingredientsList = recipe.ingredients.split(',').map((item) => item.trim());
   const stepsList = recipe.steps.split(/\d+\.\s/).filter(s => s.trim() !== '');
 
+  const placeholderImageUrl = `https://source.unsplash.com/random/600x400?food,${recipe.id}`;
+
   return (
-    <Card className="flex flex-col h-full shadow-md hover:shadow-xl transition-shadow duration-300">
+    <Card className="flex flex-col h-full shadow-lg hover:shadow-2xl transition-shadow duration-300 rounded-lg overflow-hidden">
+      <div className="h-48 bg-cover bg-center" style={{ backgroundImage: `url(${placeholderImageUrl})` }} />
       <CardHeader>
         <CardTitle className="font-headline text-2xl">{recipe.name}</CardTitle>
         <CardDescription>A delightful recipe suggestion for you.</CardDescription>
@@ -37,11 +40,11 @@ export default function RecipeCard({ recipe, onUpdateRating }: RecipeCardProps) 
       <CardContent className="flex-grow">
         <Accordion type="single" collapsible className="w-full">
           <AccordionItem value="ingredients">
-            <AccordionTrigger>Ingredients</AccordionTrigger>
+            <AccordionTrigger className="font-semibold">Ingredients</AccordionTrigger>
             <AccordionContent>
               <div className="flex flex-wrap gap-2">
                 {ingredientsList.map((ingredient, index) => (
-                  <Badge key={index} variant="secondary" className="text-sm">
+                  <Badge key={index} variant="outline" className="text-sm font-medium">
                     {ingredient}
                   </Badge>
                 ))}
@@ -49,9 +52,9 @@ export default function RecipeCard({ recipe, onUpdateRating }: RecipeCardProps) 
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="steps">
-            <AccordionTrigger>Instructions</AccordionTrigger>
+            <AccordionTrigger className="font-semibold">Instructions</AccordionTrigger>
             <AccordionContent>
-              <ol className="list-decimal list-inside space-y-2">
+              <ol className="list-decimal list-inside space-y-3 text-muted-foreground">
                 {stepsList.map((step, index) => (
                   <li key={index}>{step}</li>
                 ))}
@@ -60,14 +63,14 @@ export default function RecipeCard({ recipe, onUpdateRating }: RecipeCardProps) 
           </AccordionItem>
         </Accordion>
       </CardContent>
-      <Separator className="my-4"/>
+      <Separator className="my-0" />
       <CardFooter>
-        <div className="w-full flex justify-between items-center">
-            <p className="text-sm text-muted-foreground">Rate this recipe:</p>
-            <Rating
-                initialRating={recipe.rating}
-                onRatingChange={(newRating) => onUpdateRating(recipe.id, newRating)}
-            />
+        <div className="w-full flex justify-between items-center pt-4">
+          <p className="text-sm font-medium text-muted-foreground">Rate this recipe:</p>
+          <Rating
+            initialRating={recipe.rating}
+            onRatingChange={(newRating) => onUpdateRating(recipe.id, newRating)}
+          />
         </div>
       </CardFooter>
     </Card>
